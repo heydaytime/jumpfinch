@@ -146,7 +146,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         _ = add("Jumpfinch", nil)
         if model.error != nil || !model.shortcutProblems.isEmpty { _ = add("Review an issue…", #selector(showIssues)) }
         if !model.trusted {
-            _ = add("Allow window control…", #selector(requestAccess))
+            _ = add("Allow Accessibility…", #selector(requestAccess))
         } else if !model.paused {
             let pins = NSMenu()
             for dest in model.settings.destinations where dest.enabled {

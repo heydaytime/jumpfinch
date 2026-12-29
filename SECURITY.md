@@ -18,18 +18,16 @@ Update checks are off by default. **General → Check now** and optional weekly 
 
 macOS Accessibility grants broad control over other apps. Jumpfinch uses it to observe window creation and focus, bring a window forward and change its frame when requested. To revoke access, turn off Jumpfinch in **System Settings → Privacy & Security → Accessibility**.
 
-The Mac download registers your chosen global combinations with macOS. The shortcut recorder listens to events sent to Jumpfinch while recording. Window shortcuts require neither Screen Recording nor Input Monitoring.
+Jumpfinch registers your chosen global combinations with macOS. The shortcut recorder listens to events sent to Jumpfinch while recording.
 
-Settings live on your Mac. The profile at `~/Library/Application Support/Jumpfinch/Profile.json` and exported copies contain application identifiers, destination names, shortcuts and key assignments. Check them for personal information before sharing. Importing a profile pauses shortcuts so you can review them before resuming.
+Settings live on your Mac. The profile at `~/Library/Application Support/Jumpfinch/Profile.json` and exported copies contain application identifiers, destination names, shortcuts and key assignments. Check them for personal information before sharing. Importing a profile pauses shortcuts and turns off keymaps so you can review both before using them.
 
-## Experimental keyboard helper
+## Keymaps
 
-**The standard disk image omits the privileged helper.** The Keymaps editor can design and export mappings without activating them.
+**Use keymaps** is off by default. When you turn it on, Jumpfinch uses the same Accessibility grant as window shortcuts. Jumpfinch processes keymaps in the app. It installs no privileged helper and needs neither Input Monitoring nor Screen Recording.
 
-A separate source build can bundle a privileged LaunchDaemon. Enabling it requires Accessibility, administrator approval and Input Monitoring for the helper. During an active session it takes exclusive control of the built-in keyboard and sends raw key events over a local Unix socket to the app, including typing in password fields. The app posts transformed events. The helper checks the connecting process's audit token, signing certificate, bundle identifier and active console user.
+Jumpfinch uses a macOS session event tap to process keyboard events across apps. It checks key codes and modifiers on your Mac and changes events that match your mappings. It does not save your typing or send it over the network.
 
-Evaluate this feature on a dedicated test Mac with an external keyboard available. Use synthetic data and avoid real passwords. Check consent, disconnects, alternate layouts, secure input, user switching, lock and unlock, sleep, crash recovery, upgrades and removal before relying on it.
-
-- **Stop remapping.** Choose **Turn off keymaps** in the menu bar or quit the app. Pausing window shortcuts is a separate control.
-- **Recover from a stalled session.** The helper releases the keyboard on disconnect or after missed heartbeats. A separate watchdog handles a stalled helper. Use an external keyboard or pointer if typing fails.
-- **Remove the service.** In the build with the helper, choose **Keymaps → Remove helper** before moving or deleting Jumpfinch. Revoke the helper’s Input Monitoring permission in System Settings. Turning off keymaps alone can leave the service registered.
+- **Keyboards.** Mappings apply to built-in and external keyboards. The diagram labels physical positions using a US keyboard layout. A media key can be mapped as an F-key only when macOS sends it as one.
+- **Secure Input.** When an app enables Secure Input, macOS can bypass remapping. A key may produce its usual result in a password field.
+- **Stop remapping.** Choose **Turn off keymaps** in the bird menu. **Pause shortcuts** affects window shortcuts only. Quitting Jumpfinch also stops remapping. When you reopen the app, it remembers the **Use keymaps** setting.

@@ -167,12 +167,16 @@ private struct Welcome: View {
                 Text("Pick an app and give it a shortcut. Press those keys from anywhere to bring its window forward.")
                     .font(.system(size: 15)).lineSpacing(4).foregroundStyle(Theme.muted).fixedSize(horizontal: false, vertical: true)
                 VStack(alignment: .leading, spacing: 13) {
-                    Label("Start with an empty shortcut list", systemImage: "checkmark.circle")
+                    Label("Remap keys across apps", systemImage: "keyboard")
                     Label("Choose when windows resize", systemImage: "rectangle.expand.vertical")
                     Label("Keep settings on this Mac", systemImage: "lock")
                 }
                 .padding(.vertical, 10)
                 Button("Add my first shortcut", systemImage: "plus", action: add).buttonStyle(Primary())
+                Button("Remap a key", systemImage: "keyboard") {
+                    model.selection = .keyboard
+                    model.finishWelcome()
+                }.buttonStyle(.link)
                 Button("Explore settings", action: model.finishWelcome).buttonStyle(.link).foregroundStyle(Theme.accent)
             }
             .padding(.horizontal, 46).frame(width: 438)

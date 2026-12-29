@@ -22,7 +22,7 @@ struct BehaviorPage: View {
         }
         .toggleStyle(.switch).labelsHidden()
         Card {
-            DetailRow("Accessibility", "Lets Jumpfinch focus and resize windows when you use a shortcut.") {
+            DetailRow("Accessibility", "Lets Jumpfinch control windows and apply your keymaps.") {
                 if model.trusted {
                     Label("Allowed", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
                 } else {
@@ -52,7 +52,7 @@ struct AboutPage: View {
             Divider()
             DetailRow("Why does a shortcut do nothing?", "Check that shortcuts are on, Accessibility is allowed and the app is open. To start a closed app, enable that option in the shortcut editor.") { }
             Divider()
-            DetailRow("Do I need keymaps?", "No. They change typing on your built-in keyboard and require a separate helper. Leave them off to use only window shortcuts.") { }
+            DetailRow("How do I remap a key?", "In Keymaps, choose a key, save its replacement and turn on Use keymaps. Shortcuts and keymaps share one Accessibility permission.") { }
         }
         Text("Jumpfinch began as a fork of Nikita Bobko’s AeroSpace. It is now an independent project.")
             .foregroundStyle(Theme.muted).fixedSize(horizontal: false, vertical: true)

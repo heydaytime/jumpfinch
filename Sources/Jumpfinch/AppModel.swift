@@ -24,14 +24,11 @@ final class AppModel {
             }
         }
     }
-    let helperBundled: Bool
-    var awaitingApproval = false
     private let defaults: UserDefaults
     private let profile: URL
 
-    var keyboardActive = false
-    var keyboardRequested = false
-    var keyboardStatus = "Off"
+    private(set) var keyboardRequested = false
+    private var recording = false
     var loginEnabled = false
     var focusedID: UUID?
     var showFirstJump = false
@@ -43,18 +40,14 @@ final class AppModel {
     var onRequest: () -> Void = {}
 
     private let engine = WindowEngine()
-    private let helper = SMAppService.daemon(plistName: "dev.heydaytime.jumpfinch-keyboardd.plist")
-    private var agent: KeyboardAgent?
-    private var revision = 0
+    private var tap: KeymapTap?
     private var suspended = false
     private var profileUnreadable = false
 
     init(defaults: UserDefaults = .standard,
-         profile: URL = URL.applicationSupportDirectory.appending(path: "Jumpfinch/Profile.json"),
-         helperBundled: Bool = Bundle.main.url(forAuxiliaryExecutable: "jumpfinch-keyboardd") != nil) {
+         profile: URL = URL.applicationSupportDirectory.appending(path: "Jumpfinch/Profile.json")) {
         self.defaults = defaults
         self.profile = profile
-        self.helperBundled = helperBundled
         paused = defaults.bool(forKey: "shortcutsPaused")
     }
 
@@ -78,6 +71,7 @@ final class AppModel {
                 self.error = "Couldn’t read the saved profile. It’s still on disk. \(error.localizedDescription)"
             }
         }
+        keyboardRequested = defaults.bool(forKey: "useKeymaps") && !settings.mappings.isEmpty
         refresh()
     }
 
@@ -88,7 +82,7 @@ final class AppModel {
             updateWindows()
             if !trusted { setKeyboard(false) }
         }
-        if keyboardRequested && agent == nil && !suspended { connectKeyboard() }
+        if keyboardRequested && tap == nil { connectKeyboard() }
     }
 
     func suspend(_ value: Bool) {
@@ -124,7 +118,10 @@ final class AppModel {
             try data.write(to: profile, options: .atomic)
             let previous = settings
             settings = newSettings
-            if previous.mappings != settings.mappings && keyboardRequested { setKeyboard(false) }
+            if previous.mappings != settings.mappings && keyboardRequested {
+                stopKeyboard()
+                setKeyboard(!settings.mappings.isEmpty)
+            }
             if previous.destinations != settings.destinations || previous.autoFill != settings.autoFill ||
                 previous.back != settings.back || previous.toggleFill != settings.toggleFill {
                 updateWindows()
@@ -151,6 +148,8 @@ final class AppModel {
     func jump(_ id: UUID) { engine.perform(.jump(id)) }
     func pin(_ id: UUID) { engine.pin(id) }
     func setRecording(_ active: Bool) {
+        recording = active
+        if active { stopKeyboard() } else { connectKeyboard() }
         if let issues = engine.setRecording(active) { shortcutProblems = issues }
     }
 
@@ -197,84 +196,43 @@ final class AppModel {
     }
 
     func setKeyboard(_ enabled: Bool) {
+        if enabled && settings.mappings.isEmpty { error = "Create a keymap first."; return }
+        keyboardRequested = enabled
         if !enabled {
-            keyboardRequested = false
             stopKeyboard()
-            return
-        }
-        guard helperBundled else { error = "This build includes the editor only."; return }
-        guard !settings.mappings.isEmpty else { error = "Create a keymap first."; return }
-        guard trusted else { requestAccess(); return }
-        guard Bundle.main.bundleURL.deletingLastPathComponent().path == "/Applications" else {
-            error = "Move the signed app to Applications and reopen it before enabling the helper."
-            return
-        }
-        let warning = NSAlert()
-        warning.messageText = "Enable experimental keymaps for this session?"
-        warning.informativeText = "The helper takes control of your built-in MacBook keyboard, including in password fields. It needs administrator approval and Input Monitoring. It uses US key positions. Quit Jumpfinch to restore normal typing. Editing maps also turns them off."
-        warning.addButton(withTitle: "Cancel")
-        warning.addButton(withTitle: "Enable keymaps")
-        guard warning.runModal() == .alertSecondButtonReturn else { return }
-        do {
-            if helper.status == .notRegistered { try helper.register() }
-            keyboardRequested = true
+            defaults.set(false, forKey: "useKeymaps")
+        } else if !trusted {
+            requestAccess()
+        } else {
             connectKeyboard()
-            if helper.status == .requiresApproval { SMAppService.openSystemSettingsLoginItems() }
-        } catch { self.error = error.localizedDescription }
-    }
-
-    private func connectKeyboard() {
-        guard keyboardRequested && trusted && !suspended && agent == nil else { return }
-        let state = helper.status
-        awaitingApproval = state == .requiresApproval
-        guard state == .enabled else {
-            keyboardStatus = awaitingApproval ? "Approve in Login Items" : "Helper unavailable"
             return
         }
-        keyboardStatus = "Connecting to helper…"
-        let token = revision
-        let keyboard = KeyboardAgent(agentIdentifier: "dev.heydaytime.jumpfinch", layout: settings.layout) { [weak self] state in
-            guard let self, self.revision == token else { return }
-            switch state {
-            case .accessLost:
-                self.setKeyboard(false)
-                self.refresh()
-                self.error = "Accessibility changed. Keymaps have been turned off."
-                return
-            case .connected, .waiting:
-                self.keyboardActive = state == .connected
-                self.keyboardStatus = self.keyboardActive ? "On" : "Check Input Monitoring and built-in keyboard"
-            }
-            self.onChange()
-        }
-        agent = keyboard
-        keyboard.start()
-    }
-
-    private func stopKeyboard() {
-        revision += 1
-        agent?.stop()
-        agent = nil
-        awaitingApproval = false
-        keyboardActive = false
-        keyboardStatus = keyboardRequested ? "Paused" : "Off"
         onChange()
     }
 
-    func openLoginItems() { SMAppService.openSystemSettingsLoginItems() }
+    private func connectKeyboard() {
+        guard keyboardRequested && trusted && !suspended && !recording && tap == nil else { return }
+        tap = KeymapTap(layout: settings.layout) { [weak self] source in
+            guard let self, self.tap === source else { return }
+            self.setKeyboard(false)
+            self.error = "macOS stopped keymaps. Turn them on again when you’re ready."
+        }
+        if tap == nil {
+            keyboardRequested = false
+            error = "Couldn’t start keymaps. Check Jumpfinch in Accessibility and try again."
+        }
+        defaults.set(keyboardRequested, forKey: "useKeymaps")
+        onChange()
+    }
 
-    func openInputMonitoring() { openPrivacy("Privacy_ListenEvent") }
+    private func stopKeyboard() {
+        tap?.stop()
+        tap = nil
+    }
 
     func openPrivacy(_ pane: String) {
         if !NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.security?\(pane)")!) {
             error = "Open System Settings → Privacy & Security to manage access."
         }
-    }
-
-    func removeHelper() {
-        setKeyboard(false)
-        do {
-            if helper.status != .notRegistered { try helper.unregister() }
-        } catch { self.error = error.localizedDescription }
     }
 }

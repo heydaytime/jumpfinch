@@ -11,7 +11,7 @@ struct AccessGuide: View {
         VStack(spacing: 14) {
             HStack {
                 Finch(size: 35)
-                Text("Allow window control").font(.system(size: 17, weight: .semibold))
+                Text("Allow Accessibility").font(.system(size: 17, weight: .semibold))
                 Spacer()
                 Button(action: dismiss) { Image(systemName: "xmark.circle.fill") }
                     .buttonStyle(.plain).foregroundStyle(.secondary).accessibilityLabel("Close guide")

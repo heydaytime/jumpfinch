@@ -6,12 +6,10 @@ let package = Package(
     platforms: [.macOS(.v15)],
     products: [
         .executable(name: "Jumpfinch", targets: ["Jumpfinch"]),
-        .executable(name: "jumpfinch-keyboardd", targets: ["jumpfinch-keyboardd"]),
     ],
     targets: [
         .target(name: "JumpfinchCore"),
         .executableTarget(name: "Jumpfinch", dependencies: ["JumpfinchCore"]),
-        .executableTarget(name: "jumpfinch-keyboardd", dependencies: ["JumpfinchCore"]),
         .testTarget(name: "JumpfinchCoreTests", dependencies: ["JumpfinchCore"]),
         .testTarget(name: "JumpfinchTests", dependencies: ["Jumpfinch"]),
     ]

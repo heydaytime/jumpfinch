@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.1.1](https://github.com/heydaytime/jumpfinch/releases/tag/v0.1.1)
+
+- Remap keys across apps on built-in and external keyboards directly in the Mac download. Window shortcuts and keymaps share Jumpfinch’s Accessibility permission.
+- Save a mapping and turn on **Use keymaps**. Keymaps are off by default. Jumpfinch remembers your choice across launches and applies edits as you save them.
+- Choose **Turn off keymaps** from the menu bar to restore normal typing. Imported profiles start with keymaps off and window shortcuts paused.
+
 ## [0.1.0](https://github.com/heydaytime/jumpfinch/releases/tag/v0.1.0)
 
 First public release for Apple silicon Macs running macOS 15 or later.
@@ -9,5 +15,5 @@ First public release for Apple silicon Macs running macOS 15 or later.
 - Keep each window at its current size or opt into filling the display. Restore its earlier size with a shortcut.
 - Set up Accessibility with a floating guide that lets you drag Jumpfinch into System Settings.
 - Export profiles and review imported shortcuts before resuming them.
-- Edit and export keymaps. Applying them to the built-in keyboard requires a separate experimental build from source.
+- The keymap editor in 0.1.0 supported editing and exporting maps. Applying them required a separate build.
 - Check for updates manually or opt in to weekly checks. Downloads and installation stay under your control.

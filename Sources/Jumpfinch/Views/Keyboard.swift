@@ -4,7 +4,6 @@ import SwiftUI
 struct KeyboardPage: View {
     let model: AppModel
     @SwiftUI.Binding var editor: Editor?
-    @State private var removing = false
 
     var body: some View {
         HStack {
@@ -18,10 +17,20 @@ struct KeyboardPage: View {
             }
             .fixedSize()
         }
+        Card {
+            DetailRow("Use keymaps", status) {
+                if model.keyboardRequested && !model.trusted {
+                    Button("Open Accessibility…", action: model.requestAccess)
+                }
+                Toggle("Use keymaps", isOn: .init(get: { model.keyboardRequested }, set: model.setKeyboard))
+                    .labelsHidden().toggleStyle(.switch)
+                    .disabled(model.settings.mappings.isEmpty)
+            }
+        }
         VStack(spacing: 11) {
             KeyboardDiagram(mappings: model.settings.mappings, edit: edit)
             HStack {
-                Text("US key positions  ·  Built-in keyboard")
+                Text("US key positions  ·  All keyboards")
                 Spacer()
                 Circle().fill(Theme.accent).frame(width: 7, height: 7)
                 Text("Mapped keys")
@@ -51,40 +60,14 @@ struct KeyboardPage: View {
                 }
             }
         }
-        if model.helperBundled {
-            Card {
-                DetailRow("Use keymaps", model.keyboardRequested ? model.keyboardStatus : "Off · Optional helper with access to all built-in key presses") {
-                    if model.keyboardRequested {
-                        Button("Turn off") { model.setKeyboard(false) }
-                    } else {
-                        Button("Enable…") { model.setKeyboard(true) }.disabled(model.settings.mappings.isEmpty)
-                    }
-                }
-                if model.keyboardRequested, !model.keyboardActive {
-                    Divider()
-                    DetailRow("Helper permissions", model.awaitingApproval ? "Allow the helper to run in the background." : "Allow jumpfinch-keyboardd in Input Monitoring. Window shortcuts work without it.") {
-                        if model.awaitingApproval {
-                            Button("Login Items…", action: model.openLoginItems)
-                        } else if model.trusted {
-                            Button("Input Monitoring…", action: model.openInputMonitoring)
-                        } else {
-                            Button("Allow Accessibility…", action: model.requestAccess)
-                        }
-                    }
-                }
-            }
-            HStack {
-                Text("Saving a changed map turns keymaps off until you enable them again.").foregroundStyle(Theme.muted)
-                Spacer()
-                Button("Remove helper…", role: .destructive) { removing = true }
-                    .confirmationDialog("Turn off keymaps and remove the helper?", isPresented: $removing) {
-                        Button("Remove helper", role: .destructive, action: model.removeHelper)
-                    }
-            }
-        } else {
-            Text("This build can edit and export keymaps. Applying them needs a signed build with the keyboard helper.")
-                .foregroundStyle(Theme.muted)
-        }
+        Text("Secure fields may ignore keymaps. Use the function keys as F1–F12 to map the top row.")
+            .font(.caption).foregroundStyle(Theme.muted)
+    }
+
+    private var status: String {
+        if model.settings.mappings.isEmpty { return "Choose a key below to create your first mapping." }
+        if !model.trusted { return "Allow Jumpfinch in Accessibility to use your mappings." }
+        return model.keyboardRequested ? "On for all keyboards. Saved changes apply immediately." : "Apply these mappings across apps while Jumpfinch is open."
     }
 
     private func edit(_ code: UInt16) {

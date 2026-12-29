@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" fill="none">
+  <title>Jumpfinch</title>
+  <defs>
+    <linearGradient id="body" x1="139" y1="25" x2="152" y2="201" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFAA35"/><stop offset=".44" stop-color="#FF7826"/><stop offset="1" stop-color="#E64B17"/>
+    </linearGradient>
+    <linearGradient id="wing" x1="63" y1="184" x2="120" y2="99" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1E2430"/><stop offset="1" stop-color="#394258"/>
+    </linearGradient>
+    <linearGradient id="belly" x1="152" y1="137" x2="153" y2="208" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF7DB"/><stop offset="1" stop-color="#FFD696"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#252935" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m119 192-4 32h15M165 189l-5 35h15"/>
+  </g>
+  <path d="M200 67q30 2 48 15c3 2 3 5-1 7l-45 15Z" fill="#262A36"/>
+  <path d="m205 86 44-1-46 19Z" fill="#161A25"/>
+  <path d="M96 176 28 214c-6 3-9 0-7-6l7-17-17-1c-6 0-7-5-3-9l55-48Z" fill="#252935"/>
+  <path d="M50 161c15-15 23-37 32-60 12-30 25-48 46-60-11-5-16-10-21-18-2-4 1-6 5-5l28 9-7-14c-2-4 1-6 5-4l33 19c29 4 49 28 49 60v29c0 58-35 92-87 92-37 0-68-17-83-48Z" fill="url(#body)"/>
+  <path d="M100 203c18-7 29-20 39-36 20-33 36-37 59-39 12-1 19-7 22-17v6c0 58-35 92-87 92-12 0-23-2-33-6Z" fill="url(#belly)"/>
+  <path d="M155 130c-9 33-54 54-121 49-6 0-7-4-3-8l13-13-13-2c-5-1-5-5-1-9l18-16c20-17 37-31 63-32 24-1 43 13 44 31Z" fill="url(#wing)"/>
+  <path d="M148 114c-13-13-28-17-44-14-21 4-34 17-52 33 30-14 61-18 85-9 12 4 17-3 11-10Z" fill="#FF9E2B"/>
+  <path d="M58 155c24-1 47-7 62-17m-29 26c14-3 26-7 36-15" stroke="#5F687B" stroke-width="5" stroke-linecap="round"/>
+  <path d="M140 65c6-17 27-26 43-19" stroke="#FFCD63" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="177" cy="78" r="15" fill="#242632"/>
+  <circle cx="181" cy="73" r="5" fill="#FFFDF1"/>
+  <ellipse cx="165" cy="106" rx="17" ry="8" fill="#F55219"/>
+</svg>

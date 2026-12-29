@@ -1,0 +1,17 @@
+name: Feature request
+description: Suggest a way to make navigating your Mac easier.
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: What are you trying to do?
+      description: Walk us through a real example using fictional names.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: How would you like Jumpfinch to help?
+      description: If you have a workaround, tell us where it falls short.
+    validations:
+      required: true

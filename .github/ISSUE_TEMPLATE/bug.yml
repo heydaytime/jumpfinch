@@ -1,0 +1,39 @@
+name: Bug report
+description: Something went wrong with a shortcut, a window or the app.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report is public. Remove personal details from screenshots. Never attach real keyboard traces, profiles or credentials. [Report vulnerabilities privately](https://github.com/heydaytime/jumpfinch/security/advisories/new).
+  - type: input
+    id: version
+    attributes:
+      label: Jumpfinch version
+      description: Look in Help & About. For source builds, include the commit if known.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Mac and macOS version
+      placeholder: MacBook Air M2, macOS 15.6
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Use sample app and window names. Mention a second display, Space or keyboard layout if relevant.
+      placeholder: |
+        1. Open two Safari windows.
+        2. Assign a different shortcut to each.
+        3. Close the first window.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you expect, and what happened?
+      description: Include the wording of any error message after removing personal details.
+    validations:
+      required: true

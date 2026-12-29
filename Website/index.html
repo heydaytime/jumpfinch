@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en" data-motion="reduced">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f5">
+  <meta name="description" content="Jumpfinch is a free, open-source Mac app. Give a specific window a shortcut and jump straight back to it.">
+  <title>Jumpfinch · Window shortcuts for Mac</title>
+  <link rel="canonical" href="https://jumpfinch.heydaytime.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jumpfinch.heydaytime.dev/">
+  <meta property="og:title" content="Jumpfinch · Window shortcuts for Mac">
+  <meta property="og:description" content="Give two windows of the same app different shortcuts. Jump straight to either one. Free and open source for macOS.">
+  <meta property="og:image" content="https://jumpfinch.heydaytime.dev/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A finch perched on a Safari window above shortcut keys for Notes, Ferry and Coast.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="finch.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="demo.js"></script>
+</head>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="sliders" viewBox="0 0 24 24"><path d="M3 7h4m6 0h8M3 17h8m6 0h4"/><circle cx="10" cy="7" r="3"/><circle cx="14" cy="17" r="3"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z" fill="currentColor" stroke-width="1"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12" stroke-width="3"/></symbol>
+    <symbol id="resume" viewBox="0 0 24 24"><path d="m9 6 9 6-9 6z" fill="currentColor"/></symbol>
+    <symbol id="ridges-far" viewBox="0 250 960 458" preserveAspectRatio="xMidYMax slice">
+      <path fill="#A9C8D5" d="m-40 405 131-18 57 1 111-55 159 65 55-36 33 6 70-37 108 15 65-31 51 8 33-23 77 14 90-25v419H-40Z"/>
+    </symbol>
+    <symbol id="ridges-mid" viewBox="0 250 960 458" preserveAspectRatio="xMidYMax slice">
+      <path fill="url(#f-ridge)" d="m-40 276 117 30 37 1 101 59 75 15 85 69 92-24 71 33 157-40 52-32 101-26 152-78v425H-40Z"/>
+    </symbol>
+    <symbol id="ridges-near" viewBox="0 250 960 458" preserveAspectRatio="xMidYMax slice">
+      <path fill="url(#f-ridge2)" d="m-40 338 129 53 93 28 112 48 123 36 156 24 61 6 93-27 104-77 169-43v322H-40Z"/>
+      <path fill="url(#f-ridge3)" d="M-40 455q138 20 241 71c77 29 155 20 239 50 127 47 231 19 305-12s150-82 255-76v220H-40Z"/>
+    </symbol>
+    <symbol id="ridges-front" viewBox="0 250 960 458" preserveAspectRatio="xMidYMax slice">
+      <path fill="#234575" d="M1000 503c-130 8-201 48-262 80S419 658 317 664 79 603-40 622v86h1040Z"/>
+      <path fill="#152F56" d="M-40 573c181 27 140 60 345 87s390 57 518 3q64-32 177-39v84H-40Z"/>
+    </symbol>
+    <symbol id="cloud" viewBox="0 0 320 90"><path fill="#fff" stroke="none" d="M0 84q14-22 44-17c2-31 40-44 64-22 18-46 88-46 98 2 26-14 52-2 55 20 26-6 48 2 59 17Z"/></symbol>
+    <defs>
+      <linearGradient id="f-body" x1="139" y1="25" x2="152" y2="201" gradientUnits="userSpaceOnUse"><stop stop-color="#FFAA35"/><stop offset=".44" stop-color="#FF7826"/><stop offset="1" stop-color="#E64B17"/></linearGradient>
+      <linearGradient id="f-wing" x1="63" y1="184" x2="120" y2="99" gradientUnits="userSpaceOnUse"><stop stop-color="#1E2430"/><stop offset="1" stop-color="#394258"/></linearGradient>
+      <linearGradient id="f-belly" x1="152" y1="137" x2="153" y2="208" gradientUnits="userSpaceOnUse"><stop stop-color="#FFF7DB"/><stop offset="1" stop-color="#FFD696"/></linearGradient>
+      <linearGradient id="f-ridge" x2="0" y2="1"><stop stop-color="#578AAF"/><stop offset="1" stop-color="#84B6CA"/></linearGradient>
+      <linearGradient id="f-ridge2" x2=".3" y2="1"><stop stop-color="#396FA5"/><stop offset="1" stop-color="#6D9FC1"/></linearGradient>
+      <linearGradient id="f-ridge3" x2="0" y2="1"><stop stop-color="#254A85"/><stop offset="1" stop-color="#4B73A0"/></linearGradient>
+    </defs>
+  </svg>
+  <!-- The mascot in finch.svg, split into parts that can move. demo.js swaps it in for img.finch. -->
+  <template id="live-finch">
+    <svg class="finch" viewBox="0 0 256 256" aria-hidden="true">
+      <g class="legs" stroke="#252935" stroke-width="9"><path d="m119 192-4 32h15M165 189l-5 35h15"/></g>
+      <g class="torso" stroke="none">
+        <path class="tail" d="M96 176 28 214c-6 3-9 0-7-6l7-17-17-1c-6 0-7-5-3-9l55-48Z" fill="#252935"/>
+        <path d="M200 67q30 2 48 15c3 2 3 5-1 7l-45 15Z" fill="#262A36"/>
+        <path d="m205 86 44-1-46 19Z" fill="#161A25"/>
+        <path d="M50 161c15-15 23-37 32-60 12-30 25-48 46-60-11-5-16-10-21-18-2-4 1-6 5-5l28 9-7-14c-2-4 1-6 5-4l33 19c29 4 49 28 49 60v29c0 58-35 92-87 92-37 0-68-17-83-48Z" fill="url(#f-body)"/>
+        <path d="M100 203c18-7 29-20 39-36 20-33 36-37 59-39 12-1 19-7 22-17v6c0 58-35 92-87 92-12 0-23-2-33-6Z" fill="url(#f-belly)"/>
+        <ellipse cx="165" cy="106" rx="17" ry="8" fill="#F55219"/>
+        <g class="eye"><circle cx="177" cy="78" r="15" fill="#242632"/><circle cx="181" cy="73" r="5" fill="#FFFDF1"/></g>
+        <g class="wing">
+          <path d="M155 130c-9 33-54 54-121 49-6 0-7-4-3-8l13-13-13-2c-5-1-5-5-1-9l18-16c20-17 37-31 63-32 24-1 43 13 44 31Z" fill="url(#f-wing)"/>
+          <path d="M148 114c-13-13-28-17-44-14-21 4-34 17-52 33 30-14 61-18 85-9 12 4 17-3 11-10Z" fill="#FF9E2B"/>
+          <path d="M58 155c24-1 47-7 62-17m-29 26c14-3 26-7 36-15" fill="none" stroke="#5F687B" stroke-width="5"/>
+        </g>
+        <path d="M140 65c6-17 27-26 43-19" fill="none" stroke="#FFCD63" stroke-width="6"/>
+      </g>
+    </svg>
+  </template>
+
+  <header><div class="wrap">
+    <a class="brand" href="#top"><img class="finch" src="finch.svg" width="44" height="44" alt="">Jumpfinch</a>
+    <nav aria-label="Page">
+      <a href="#how">How it works</a>
+      <a href="#tour">App tour</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="corner">
+      <button type="button" class="motion" id="motion" hidden><svg aria-hidden="true"><use href="#pause"/></svg><span>Pause motion</span></button>
+      <a class="source" href="https://github.com/heydaytime/jumpfinch"><svg aria-hidden="true"><use href="#code"/></svg>GitHub</a>
+    </div>
+  </div></header>
+  <main>
+    <section class="hero" data-scene aria-labelledby="intro">
+      <div class="scene" aria-hidden="true">
+        <svg class="cloud one"><use href="#cloud"/></svg>
+        <svg class="cloud two"><use href="#cloud"/></svg>
+        <svg class="cloud three"><use href="#cloud"/></svg>
+        <svg class="ridge" style="--far:3"><use href="#ridges-far"/></svg>
+        <svg class="ridge" style="--far:7"><use href="#ridges-mid"/></svg>
+        <svg class="ridge" style="--far:13"><use href="#ridges-near"/></svg>
+        <svg class="ridge" style="--far:22"><use href="#ridges-front"/></svg>
+      </div>
+      <div class="wrap pitch">
+        <h1 id="intro">Go straight to <em>that window.</em></h1>
+        <p>Give any window a shortcut. Jump right back to it, even with six windows of the same app open.</p>
+        <div class="actions">
+          <a class="button" href="https://github.com/heydaytime/jumpfinch/releases/latest/download/Jumpfinch.dmg"><svg aria-hidden="true"><use href="#download"/></svg>Download for Mac</a>
+          <button class="film" type="button" id="play-film"><svg aria-hidden="true"><use href="#play"/></svg>Watch film</button>
+        </div>
+        <small>Free &nbsp;·&nbsp; macOS 15+ &nbsp;·&nbsp; Apple silicon</small>
+      </div>
+
+      <div class="demo" id="demo" role="group" aria-label="Interactive shortcut demo" aria-describedby="hint" tabindex="0">
+        <div class="stage" data-front="coast" aria-hidden="true">
+          <div class="window trail extra">
+            <div class="bar"><i></i><span>‹&nbsp; ›</span><div>trails.example</div>＋</div>
+            <img src="range.svg" width="960" height="708" alt="">
+            <svg viewBox="0 0 240 150" class="route"><path d="M18 128c40 6 34-34 66-32s30 26 58 14 18-52 80-66"/><circle cx="18" cy="128" r="5"/><circle cx="222" cy="44" r="5"/></svg>
+          </div>
+          <div class="window tides extra">
+            <div class="bar"><i></i><span>‹&nbsp; ›</span><div>tides.example</div>＋</div>
+            <div class="tide"><b>Tides</b><svg viewBox="0 0 440 120" preserveAspectRatio="none"><path d="M0 60q27.5-60 55 0t55 0 55 0 55 0 55 0 55 0 55 0 55 0V120H0Z"/></svg></div>
+          </div>
+          <div class="window ferry" data-id="ferry">
+            <div class="bar"><i></i><span>‹&nbsp; ›</span><div>ferry.example</div>＋</div>
+            <div class="crossing">
+              <svg viewBox="0 0 280 84" preserveAspectRatio="xMidYMax slice">
+                <path d="M0 58V34q30-20 62 2l22 14 4 8ZM280 58V22q-28-14-50 8l-24 18-6 10Z" fill="#7FB2B5"/>
+                <g class="ferryboat"><path d="M112 38h32v9h-32z" fill="#fff"/><path d="M118 28h18v10h-18z" fill="#fff"/><path d="M129 19h6v9h-6z" fill="#F47A28"/><path d="M116 41h4v3h-4zm8 0h4v3h-4zm8 0h4v3h-4z" fill="#2B7F8E"/><path d="M102 47h54l-8 13h-38z" fill="#234D65"/></g>
+                <path class="swell" d="M-40 58q10-6 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0V84H-40Z" fill="#3E9FAC"/>
+              </svg>
+            </div>
+            <div class="schedule">
+              <b>Friday ferries</b>
+              <div>9:00 AM <strong class="boarding">Boarding</strong></div>
+              <div>11:30 AM <strong>On time</strong></div>
+              <div>2:15 PM <strong>On time</strong></div>
+            </div>
+          </div>
+          <div class="window notes" data-id="notes">
+            <div class="bar"><i></i><span>Aa &nbsp; ☷ &nbsp; ⊕</span><span>•••</span></div>
+            <div class="note">
+              <small>Friday at 8:18 AM</small>
+              <b>Coast weekend</b>
+              <div class="done"><span>✓</span> Book ferry</div>
+              <div class="done"><span>✓</span> Charge camera</div>
+              <div class="todo"><span>✓</span> Pack binoculars</div>
+              <div class="todo"><span>✓</span> Pick up coffee</div>
+            </div>
+          </div>
+          <div class="window front coast" data-id="coast">
+            <div class="bar"><i></i><span>‹&nbsp; ›</span><div>coast.example</div>＋</div>
+            <div class="postcard">
+              <div class="art"><img src="coast.svg" width="720" height="388" alt=""><svg viewBox="0 0 720 388" preserveAspectRatio="xMidYMid slice">
+                <g class="beam" fill="#FFF6C4"><path d="M176 95 640 40v104z" opacity=".34"/><path d="M176 95-90 60v66z" opacity=".22"/></g>
+                <g class="glints" fill="#FFF3C9"><path d="M412 262h70v3h-70zm52 23h46v3h-46zm-74 24h58v3h-58zm96 20h72v3h-72zm-32 22h40v3h-40z"/></g>
+                <g class="gulls" fill="none" stroke="#223B4A" stroke-width="3" stroke-linecap="round">
+                  <path class="gull" d="M283 89q10-2 16 6 3-12 13-14"/><path class="gull" d="M331 111q8-3 14 0 1-7 9-12"/><path class="gull" d="M347 67q6-2 9 3 3-7 12-9"/>
+                </g>
+                <g class="boat">
+                  <path fill="#FFF4DE" d="m615 293 12-38v38zm15 0v-27l11 27z"/>
+                  <path fill="#213A52" d="M609 296h38l-6 7h-26z"/>
+                  <path d="M707 311h-67l15 3h65zM605 305h46v2h-46z" fill="#FAE9BA"/>
+                </g>
+              </svg></div>
+              <b>Pacific Coast</b>
+              <span>A field guide to the headlands</span>
+            </div>
+          </div>
+          <svg class="hops"></svg>
+          <div class="mascot"><img class="finch" src="finch.svg" alt=""></div>
+        </div>
+        <div class="dock">
+          <button type="button" data-jump="notes" aria-keyshortcuts="Alt+N" aria-pressed="false"><span class="keys"><kbd>⌥</kbd><kbd>N</kbd></span><span class="name"><b class="app paper"></b>Notes</span></button>
+          <button type="button" data-jump="ferry" aria-keyshortcuts="Alt+F" aria-pressed="false"><span class="keys"><kbd>⌥</kbd><kbd>F</kbd></span><span class="name"><b class="app compass"></b>Ferry</span></button>
+          <button type="button" data-jump="coast" aria-keyshortcuts="Alt+S" aria-pressed="true"><span class="keys"><kbd>⌥</kbd><kbd>S</kbd></span><span class="name"><b class="app compass"></b>Coast</span></button>
+        </div>
+        <p class="story" id="story" aria-hidden="true">Windows everywhere. You want one.</p>
+        <div class="demo-tools">
+          <span id="hint">Try a shortcut or tap a key pair.</span>
+          <button type="button" id="play-demo" class="loop" hidden><svg aria-hidden="true"><use href="#pause"/></svg><span>Pause demo</span><i class="progress"></i></button>
+          <button type="button" id="customize"><svg aria-hidden="true"><use href="#sliders"/></svg>Edit keys</button>
+        </div>
+        <span class="sr-only" role="status" id="announcement"></span>
+      </div>
+    </section>
+
+    <section class="wrap guide" id="how" aria-labelledby="how-heading">
+      <h2 id="how-heading">Your keys. <em>Your call.</em></h2>
+      <p>Jumpfinch starts empty. You decide what gets a shortcut.</p>
+      <div class="steps">
+        <article>
+          <div class="illustration pick" data-scene aria-hidden="true">
+            <div class="list"><span class="chosen"><b class="app compass"></b>Safari</span><span><b class="app paper"></b>Notes</span><span><b class="app chat"></b>Messages</span></div>
+            <div class="mini first"><img src="coast.svg" alt=""><kbd>S</kbd></div>
+            <div class="mini second"><img src="range.svg" alt=""><kbd>T</kbd></div>
+            <svg class="pointer" viewBox="0 0 24 24"><path d="M5 2v17l4.5-4 3 7 3-1.3-3-6.7H19z" fill="#20232b" stroke="#fff" stroke-width="1.5"/></svg>
+          </div>
+          <h3>Pick an app</h3>
+          <p>Choose an app on your Mac. Have two projects open in Safari? Give each window its own destination.</p>
+        </article>
+        <article>
+          <div class="illustration choose" data-scene aria-hidden="true">
+            <kbd class="hold">⌥</kbd>
+            <kbd class="pickkey"><span class="reel"><b>S</b><b>J</b><b>7</b><b>S</b></span></kbd>
+            <div class="hopper"><img class="finch" src="finch.svg" alt=""></div>
+          </div>
+          <h3>Choose a shortcut</h3>
+          <p>Press the keys that feel right to you. Pick a separate shortcut to pin your current window whenever you want.</p>
+        </article>
+        <article>
+          <div class="illustration jump" data-scene aria-hidden="true">
+            <div class="sheet target"><img src="coast.svg" alt=""></div>
+            <div class="sheet lines"></div>
+            <div class="sheet lines"></div>
+            <div class="press"><kbd>⌥</kbd><kbd>S</kbd></div>
+          </div>
+          <h3>Jump right back</h3>
+          <p>Bring that window forward at its current size, or let it fill the screen. You can choose a different behavior for each shortcut.</p>
+        </article>
+      </div>
+    </section>
+    <section class="tour" id="tour" data-scene aria-labelledby="tour-heading"><div class="wrap">
+      <div class="about">
+        <h2 id="tour-heading">Inside <em>Jumpfinch.</em></h2>
+        <div class="gallery" role="group" aria-label="Choose a settings screen">
+          <button aria-pressed="true" type="button" data-screen="shortcuts" aria-controls="screen">
+            <i class="progress"></i><span>Shortcuts</span>
+          </button>
+          <button aria-pressed="false" type="button" data-screen="keyboard" aria-controls="screen">
+            <i class="progress"></i><span>Keymaps</span>
+          </button>
+          <button aria-pressed="false" type="button" data-screen="behavior" aria-controls="screen">
+            <i class="progress"></i><span>General</span>
+          </button>
+        </div>
+        <div id="screen-caption">
+          <p data-caption="shortcuts">Drop an app in from Finder, choose a shortcut and decide whether to fill the screen. The examples shown here are optional.</p>
+          <p data-caption="keyboard" hidden>Design key swaps and export them with your profile. Applying them to the keyboard requires an experimental build from source.</p>
+          <p data-caption="behavior" hidden>Choose whether to start at login or show your active shortcut in the menu bar. Export your profile and bring it to another Mac.</p>
+        </div>
+        <button type="button" id="play-tour" class="loop" hidden><svg aria-hidden="true"><use href="#pause"/></svg><span>Pause tour</span></button>
+      </div>
+      <div class="frame" data-view="shortcuts">
+      <button id="screen" type="button" aria-label="Enlarge settings screenshot" aria-describedby="screen-caption">
+        <img src="screens/shortcuts.png" width="1920" height="1360" alt="Shortcuts with example jumps for Safari, Notes, Messages and Finder.">
+        <img src="screens/keyboard.png" width="1920" height="1360" alt="Keymaps with Caps Lock assigned to Escape and right Option assigned to Return. These are examples." hidden>
+        <img src="screens/behavior.png" width="1920" height="1360" alt="General with optional startup and display controls, Accessibility status, and profile import and export." hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10V3h7m4 0h7v7m0 4v7h-7m-4 0H3v-7"/></svg>
+      </button>
+      <div class="mascot" aria-hidden="true"><img class="finch" src="finch.svg" alt=""></div>
+      <div class="callout" data-callout="shortcuts" aria-hidden="true"><kbd>⌥</kbd><kbd>S</kbd><svg viewBox="0 0 48 24"><path d="M3 12h40m-9-8 9 8-9 8"/></svg><b class="app compass"></b></div>
+      <div class="callout" data-callout="keyboard" aria-hidden="true"><kbd class="wide">caps lock</kbd><svg viewBox="0 0 48 24"><path d="M3 12h40m-9-8 9 8-9 8"/></svg><kbd>esc</kbd></div>
+      <div class="callout" data-callout="behavior" aria-hidden="true"><span>Open at login</span><i class="switch"></i></div>
+      </div>
+    </div></section>
+    <div class="band">
+      <section class="wrap privacy" id="privacy" aria-labelledby="privacy-heading">
+        <div class="laptop" data-scene aria-hidden="true">
+          <div class="lid">
+            <svg class="cloud one"><use href="#cloud"/></svg>
+            <svg class="ridge"><use href="#ridges-mid"/></svg><svg class="ridge"><use href="#ridges-near"/></svg><svg class="ridge"><use href="#ridges-front"/></svg>
+            <kbd>⌥</kbd><kbd>N</kbd><kbd>S</kbd><kbd>F</kbd>
+            <div class="mascot"><img class="finch" src="finch.svg" alt=""></div>
+          </div>
+          <div class="base"></div>
+        </div>
+        <div>
+          <h2 id="privacy-heading">On your Mac. <em>In your hands.</em></h2>
+          <p>Jumpfinch uses Accessibility to focus and resize windows. Window shortcuts work without Screen Recording or Input Monitoring.</p>
+          <p>Your settings stay on your Mac. No account, analytics or subscription. Read the code yourself under the MIT license.</p>
+          <a href="https://github.com/heydaytime/jumpfinch"><svg aria-hidden="true"><use href="#code"/></svg>Explore the code on GitHub</a>
+        </div>
+      </section>
+    </div>
+
+    <section class="wrap questions" id="faq" aria-labelledby="faq-heading">
+      <div class="ask" data-scene><h2 id="faq-heading">Questions?</h2><div class="mascot" aria-hidden="true"><img class="finch" src="finch.svg" alt=""></div></div>
+      <div>
+        <details>
+          <summary>Are the demo shortcuts already assigned?</summary>
+          <p>No. The app starts with an empty list. Use Edit keys to try a different combination here. The demo resets when you reload the page.</p>
+        </details>
+        <details>
+          <summary>What happens when I close a pinned window?</summary>
+          <p>The pin lasts while both that window and Jumpfinch stay open. Your app shortcut is saved, so you can jump to another window or assign a new one.</p>
+        </details>
+        <details>
+          <summary>How do I allow window control?</summary>
+          <p>Save a shortcut and choose Set up in Jumpfinch. In System Settings, go to Privacy &amp; Security → Accessibility. Turn on Jumpfinch. If it’s missing, drag the app into the list or use the + button to add it.</p>
+        </details>
+        <details>
+          <summary>Can I keep my existing window layout?</summary>
+          <p>Yes. Jumpfinch focuses a window without resizing it by default. You can choose to fill the available screen on a jump, or assign a separate shortcut to toggle the size.</p>
+        </details>
+        <details>
+          <summary>Can I change what individual keys type?</summary>
+          <p>The download lets you edit and export keymaps. It leaves your typing unchanged. System-wide remapping is experimental and requires building the keyboard helper from source. That helper needs administrator approval and Input Monitoring.</p>
+        </details>
+        <details>
+          <summary>Is this part of AeroSpace?</summary>
+          <p>Jumpfinch began as a fork of Nikita Bobko’s AeroSpace and is now an independent window switcher. You can use it without installing AeroSpace or editing a configuration file.</p>
+        </details>
+        <details>
+          <summary>How do I install Jumpfinch?</summary>
+          <p>You’ll need an Apple silicon Mac running macOS 15 or later. Open the downloaded disk image, drag Jumpfinch into Applications and open it from there. Look for the bird in your menu bar.</p>
+        </details>
+        <details>
+          <summary>How do I get updates?</summary>
+          <p>Check for updates when you like, or opt in to weekly checks. Jumpfinch checks GitHub for new releases. You choose when to download and install them.</p>
+        </details>
+      </div>
+    </section>
+    <section class="finale" data-scene aria-labelledby="finale-heading">
+      <div class="scene" aria-hidden="true">
+        <svg class="cloud one"><use href="#cloud"/></svg>
+        <svg class="cloud two"><use href="#cloud"/></svg>
+        <svg class="ridge" style="--far:3"><use href="#ridges-far"/></svg>
+        <svg class="ridge" style="--far:7"><use href="#ridges-mid"/></svg>
+        <svg class="ridge" style="--far:13"><use href="#ridges-near"/></svg>
+        <svg class="ridge" style="--far:22"><use href="#ridges-front"/></svg>
+        <div class="passing"><img class="finch" src="finch.svg" alt=""></div>
+      </div>
+      <h2 id="finale-heading">One shortcut. <em>You’re there.</em></h2>
+      <a class="button" href="https://github.com/heydaytime/jumpfinch/releases/latest/download/Jumpfinch.dmg"><svg aria-hidden="true"><use href="#download"/></svg>Download for Mac</a>
+    </section>
+  </main>
+  <footer><div class="wrap">
+    <a class="brand" href="#top"><img class="finch" src="finch.svg" width="40" height="40" alt="">Jumpfinch</a>
+    <span>Free &amp; open source · MIT</span>
+    <a href="https://github.com/heydaytime/jumpfinch/releases/latest/download/Jumpfinch.dmg">Download for Mac <svg aria-hidden="true"><use href="#download"/></svg></a>
+  </div></footer>
+
+  <dialog id="edit" aria-labelledby="edit-title">
+    <form id="edit-form">
+      <h2 id="edit-title">Edit demo keys</h2>
+      <p>Choose a modifier and three different letters. Your changes only affect this demo.</p>
+      <label>Modifier<select name="modifier"><option value="alt">⌥ Option</option><option value="control">⌃ Control</option></select></label>
+      <div id="letters"></div>
+      <p id="edit-error" role="alert"></p>
+      <div class="actions"><button type="button" id="reset">Reset</button><button type="submit" class="button">Save keys</button></div>
+    </form>
+    <button type="button" aria-label="Cancel" class="close"><svg><use href="#close"/></svg></button>
+  </dialog>
+  <dialog id="enlarged" aria-label="Jumpfinch settings screenshot">
+    <div class="zoom-area" tabindex="0"></div>
+    <button type="button" aria-label="Close screenshot" class="close"><svg><use href="#close"/></svg></button>
+  </dialog>
+  <dialog id="movie" aria-label="Jumpfinch film">
+    <video controls preload="none" playsinline src="./Jumpfinch.mp4"></video>
+    <p hidden>This browser couldn’t play the film. <a href="./Jumpfinch.mp4" download>Download the film</a> to watch it in a video player.</p>
+    <button type="button" aria-label="Close film" class="close"><svg><use href="#close"/></svg></button>
+  </dialog>
+</body>
+</html>

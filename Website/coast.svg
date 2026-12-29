@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 388" preserveAspectRatio="xMidYMid slice">
+  <title>A white lighthouse at sunset on a cliff overlooking the Pacific</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#FA9466"/><stop offset=".61" stop-color="#FFD688"/><stop offset="1" stop-color="#FFF4CC"/>
+    </linearGradient>
+    <linearGradient id="sea" x2="0" y2="1">
+      <stop stop-color="#5BBCBC"/><stop offset="1" stop-color="#167092"/>
+    </linearGradient>
+    <linearGradient id="stone" x2=".5" y2="1">
+      <stop stop-color="#37606B"/><stop offset="1" stop-color="#153B57"/>
+    </linearGradient>
+    <pattern id="ripple" width="215" height="44" patternUnits="userSpaceOnUse">
+      <path d="M4 2h86m23 1h14m-88 10h29m31 4h90m-18 8h14M85 28h55m-98 3h12m-35 8h90" fill="none" stroke="#E1F5ED" stroke-width="1.5" opacity=".38"/>
+    </pattern>
+    <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".73" numOctaves="3" stitchTiles="stitch"/></filter>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h720v388H0z"/>
+  <circle cx="477" cy="196" r="82" fill="#FFF9C8"/>
+  <path fill="#FFEFCD" opacity=".67" d="M720 40q-31 4-48 24c-11-8-39-11-65 8-23-5-32 6-39 9l-78 6h230ZM0 88c39-12 52-8 75 8 43-3 53 6 74 19l71 3H0Zm368 39 50-1 18 5h-94zm260-17 47-8 45 3v8H579zM31 58l45-8 39 7 27 3H27z"/>
+  <path fill="#D48569" opacity=".6" d="M250 234q29-28 64-23l39 15q39 2 57 15H202Zm280 5 34-9 33-15 50-2 41-23 32 7v60H489Z"/>
+  <path fill="#8D6E77" d="M594 245q28-20 49-17l42-12 35-10v41z"/>
+  <path fill="url(#sea)" d="M0 239h720v149H0z"/>
+  <path fill="url(#ripple)" d="M0 239h720v149H0z"/>
+  <path fill="#FFE5A2" d="M398 239h159v4h-52l21 6h-77l-14-5h-37zm38 14h64v3h-64zm24 9h67v3h-67zm-28 8h54v2h-54zm36 8h34v3h-34zm-5 19h19v2h-19z"/>
+  <path fill="#5196A0" d="M0 180 69 200l52 28 65 14 58 28 70 8-27 5H0Z"/>
+  <path fill="#FFF0CA" d="M0 287h230l98 9-40 4 75 12 5 12-155 4H0Z"/>
+  <path fill="url(#stone)" d="m0 199 79-12 42 4 56 13 36-9 27 6 20 21 41 16 22 35-36-2 26 25 36 9 5 21 60 9 47 53H0z"/>
+  <path fill="#727849" d="m0 138 32 4 39 27 64 14 44-4 43 8 18 11 29 27-82-7-73-11-39 6L0 211Z"/>
+  <path fill="#B6B252" d="m0 144 60 24 71 18 47-7 45 9 17 12-66-9-39 5-87-7L0 201Z"/>
+  <path fill="#FFF7CB" d="m157 186 8-78h21l9 81z"/>
+  <path fill="#D19074" d="m157 186 8-78h7l-4 79z"/>
+  <path fill="#A4312B" d="M159 104h33v7h-33zm2 28h28l2 14h-31z"/>
+  <path fill="#233D50" d="M164 103V85h23v18zm-6-17 16-11V65h3v10l16 11z"/>
+  <path fill="#FFDF7F" d="M168 89h6v13h-6zm9 0h6v13h-6Z"/>
+  <path fill="#274759" d="M177 157h5v10h-5zm-1-41h4v8h-4zm0 72v-10q0-6 4-6t4 6v10z"/>
+  <path fill="#FFF2C6" d="M92 184v-17h48v18z"/>
+  <path fill="#B84432" d="m84 168 12-14h39l12 14z"/>
+  <path fill="#D3795D" d="M119 168h21v18h-21z"/>
+  <path fill="#25465C" d="M124 174h5v11h-5zm-22-2h5v7h-5z"/>
+  <path d="m0 228 60-18 57 4 28 27 20 39-36-14-24 6-37 31L0 330Zm77 115 65-23 35-47-4-35 27-15 29 13 24 37-26-4-16 33 11 36-49 23zm203-48 30 13 19 28-46-3-9-21Z" fill="#41636C"/>
+  <path d="m0 260 50-27 45 3 26 25 9 23-38 31-35 11-6 57H0Zm171 82 43-34 26 13 11 33-27-1-48 29z" fill="#1D4253"/>
+  <g fill="#163641">
+    <path d="m0 332 59-4 46 21 58 3 24 24 151 12H0Zm94-17 13-47 13 47h-8l10 20H91l10-20zm-72-43 12-66 19 66h-9l17 28H7l22-28z"/>
+    <path d="m47 299 20-56 16 56H72l21 36H30l25-36zm15-130 9-55 8 55zm-26-9 13-68 10 68zM6 150l11-75 14 75Z"/>
+  </g>
+  <path filter="url(#paper)" opacity=".21" d="M0 0h720v388H0z"/>
+</svg>

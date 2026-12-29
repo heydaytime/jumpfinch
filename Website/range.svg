@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 708" preserveAspectRatio="xMidYMid slice">
+  <title>Clouds over layers of blue mountains</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#83BDDD"/><stop offset=".62" stop-color="#EBECDD"/><stop offset="1" stop-color="#9FC9D0"/>
+    </linearGradient>
+    <linearGradient id="ridge" x2="0" y2="1">
+      <stop stop-color="#578AAF"/><stop offset="1" stop-color="#84B6CA"/>
+    </linearGradient>
+    <linearGradient id="ridge2" x2=".3" y2="1">
+      <stop stop-color="#396FA5"/><stop offset="1" stop-color="#6D9FC1"/>
+    </linearGradient>
+    <linearGradient id="ridge3" x2="0" y2="1">
+      <stop stop-color="#254A85"/><stop offset="1" stop-color="#4B73A0"/>
+    </linearGradient>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".64" numOctaves="3" stitchTiles="stitch"/></filter>
+  </defs>
+  <rect width="960" height="708" fill="url(#sky)"/>
+  <g fill="#FEFAF4" opacity=".73">
+    <path d="M0 127q21-4 39 6c42-39 66-37 100-10q62-5 63 47 30-2 47 19c74 2 68 18 97 22l-346 8Zm707 70q30-12 59-7c-5-30 22-38 39-32 2-44 46-59 83-44q32-53 72-52v147Z"/>
+    <path opacity=".53" d="M0 250q62-11 84 1l99 8H0zm591-141q23-10 41-8 68-34 112 11zM179 60q75-24 103-2l57 8H154z"/>
+  </g>
+  <path fill="#96B8C9" d="m0 405 91-18 57 1 111-55 159 65 55-36 33 6 70-37 108 15 65-31 51 8 33-23 77 14 50-25v419H0Z"/>
+  <path fill="url(#ridge)" d="m0 276 77 30 37 1 101 59 75 15 85 69 92-24 71 33 157-40 52-32 101-26 112-78v425H0Z"/>
+  <path fill="url(#ridge2)" d="m0 338 89 53 93 28 112 48 123 36 156 24 61 6 93-27 104-77 129-43v322H0Z"/>
+  <path fill="url(#ridge3)" d="M0 455q98 20 201 71c77 29 155 20 239 50 127 47 231 19 305-12s150-82 215-76v220H0Z"/>
+  <path fill="#234575" d="M960 503c-90 8-161 48-222 80S419 658 317 664 79 603 0 622v86h960Z"/>
+  <path fill="#152F56" d="M0 573c141 27 100 60 305 87s390 57 518 3q64-32 137-39v84H0Z"/>
+  <path filter="url(#grain)" opacity=".19" d="M0 0h960v708H0z"/>
+</svg>

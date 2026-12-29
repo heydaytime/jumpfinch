@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf9f5">
-  <meta name="description" content="Jumpfinch is a free, open-source Mac app. Give a specific window a shortcut and jump straight back to it.">
-  <title>Jumpfinch · Window shortcuts for Mac</title>
+  <meta name="description" content="Give each Mac window a shortcut and remap keys across apps. Jumpfinch is free and open source.">
+  <title>Jumpfinch · Window shortcuts and keymaps for Mac</title>
   <link rel="canonical" href="https://jumpfinch.heydaytime.dev/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://jumpfinch.heydaytime.dev/">
-  <meta property="og:title" content="Jumpfinch · Window shortcuts for Mac">
-  <meta property="og:description" content="Give two windows of the same app different shortcuts. Jump straight to either one. Free and open source for macOS.">
+  <meta property="og:title" content="Jumpfinch · Window shortcuts and keymaps for Mac">
+  <meta property="og:description" content="Give two windows of the same app different shortcuts. Remap keys across apps. Free and open source for macOS.">
   <meta property="og:image" content="https://jumpfinch.heydaytime.dev/social.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -101,7 +101,7 @@
       </div>
       <div class="wrap pitch">
         <h1 id="intro">Go straight to <em>that window.</em></h1>
-        <p>Give any window a shortcut. Jump right back to it, even with six windows of the same app open.</p>
+        <p>Give two windows of the same app different shortcuts. Remap keys across your Mac.</p>
         <div class="actions">
           <a class="button" href="https://github.com/heydaytime/jumpfinch/releases/latest/download/Jumpfinch.dmg"><svg aria-hidden="true"><use href="#download"/></svg>Download for Mac</a>
           <button class="film" type="button" id="play-film"><svg aria-hidden="true"><use href="#play"/></svg>Watch film</button>
@@ -235,7 +235,7 @@
         </div>
         <div id="screen-caption">
           <p data-caption="shortcuts">Drop an app in from Finder, choose a shortcut and decide whether to fill the screen. The examples shown here are optional.</p>
-          <p data-caption="keyboard" hidden>Design key swaps and export them with your profile. Applying them to the keyboard requires an experimental build from source.</p>
+          <p data-caption="keyboard" hidden>Swap two keys or make one key send a whole shortcut. Turn on <strong>Use keymaps</strong> to try it across apps.</p>
           <p data-caption="behavior" hidden>Choose whether to start at login or show your active shortcut in the menu bar. Export your profile and bring it to another Mac.</p>
         </div>
         <button type="button" id="play-tour" class="loop" hidden><svg aria-hidden="true"><use href="#pause"/></svg><span>Pause tour</span></button>
@@ -266,7 +266,7 @@
         </div>
         <div>
           <h2 id="privacy-heading">On your Mac. <em>In your hands.</em></h2>
-          <p>Jumpfinch uses Accessibility to focus and resize windows. Window shortcuts work without Screen Recording or Input Monitoring.</p>
+          <p>Allow Jumpfinch in Accessibility once for window shortcuts and keymaps. No separate helper, Input Monitoring or Screen Recording required.</p>
           <p>Your settings stay on your Mac. No account, analytics or subscription. Read the code yourself under the MIT license.</p>
           <a href="https://github.com/heydaytime/jumpfinch"><svg aria-hidden="true"><use href="#code"/></svg>Explore the code on GitHub</a>
         </div>
@@ -285,8 +285,8 @@
           <p>The pin lasts while both that window and Jumpfinch stay open. Your app shortcut is saved, so you can jump to another window or assign a new one.</p>
         </details>
         <details>
-          <summary>How do I allow window control?</summary>
-          <p>Save a shortcut and choose Set up in Jumpfinch. In System Settings, go to Privacy &amp; Security → Accessibility. Turn on Jumpfinch. If it’s missing, drag the app into the list or use the + button to add it.</p>
+          <summary>How do I allow window shortcuts and keymaps?</summary>
+          <p>In System Settings, go to Privacy &amp; Security → Accessibility and turn on Jumpfinch. If it’s missing, drag the app into the list or use the + button to add it.</p>
         </details>
         <details>
           <summary>Can I keep my existing window layout?</summary>
@@ -294,11 +294,12 @@
         </details>
         <details>
           <summary>Can I change what individual keys type?</summary>
-          <p>The download lets you edit and export keymaps. It leaves your typing unchanged. System-wide remapping is experimental and requires building the keyboard helper from source. That helper needs administrator approval and Input Monitoring.</p>
+          <p>Yes. In Keymaps, click a key and choose what it sends. Click Save, then turn on <strong>Use keymaps</strong>. The switch starts off and remembers your choice.</p>
+          <p>Keymaps apply to built-in and external keyboards. Secure Input can bypass them. You can remap a media key when macOS sends it as an F-key.</p>
         </details>
         <details>
           <summary>Is this part of AeroSpace?</summary>
-          <p>Jumpfinch began as a fork of Nikita Bobko’s AeroSpace and is now an independent window switcher. You can use it without installing AeroSpace or editing a configuration file.</p>
+          <p>Jumpfinch began as a fork of Nikita Bobko’s AeroSpace and is now an independent project. You can use it without installing AeroSpace or editing a configuration file.</p>
         </details>
         <details>
           <summary>How do I install Jumpfinch?</summary>

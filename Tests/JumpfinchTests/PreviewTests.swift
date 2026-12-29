@@ -5,7 +5,7 @@ import SwiftUI
 import Testing
 
 /// Render the settings views in an unordered window, with no profile I/O,
-/// Accessibility requests, registration of global shortcuts or keyboard helper.
+/// Accessibility requests, registration of global shortcuts or event tap.
 @Test(.enabled(if: ProcessInfo.processInfo.environment["JUMPFINCH_PREVIEW_DIR"] != nil))
 @MainActor func previewImages() throws {
     let folder = URL(filePath: try #require(ProcessInfo.processInfo.environment["JUMPFINCH_PREVIEW_DIR"]), directoryHint: .isDirectory)
@@ -40,7 +40,7 @@ import Testing
         try data.write(to: folder.appending(component: name + ".png"))
     }
 
-    let model = AppModel(helperBundled: false)
+    let model = AppModel()
     try render("welcome", SettingsView(model: model))
     model.welcome = false
     try render("empty", SettingsView(model: model))

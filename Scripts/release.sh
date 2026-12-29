@@ -9,10 +9,10 @@ image="$stage/Jumpfinch.dmg"
 app="$stage/Jumpfinch/Jumpfinch.app"
 mode=${1:-}
 case "$mode" in
-    --resume|--with-helper) shift ;;
+    --resume) shift ;;
 esac
 if (( $# == 0 )); then
-    echo 'Usage: Scripts/release.sh [--with-helper | --resume] <notarytool credentials>' >&2
+    echo 'Usage: Scripts/release.sh [--resume] <notarytool credentials>' >&2
     echo 'Use --keychain-profile NAME or --key PATH --key-id ID [--issuer UUID].' >&2
     exit 2
 fi
@@ -20,11 +20,7 @@ fi
 if [[ $mode == --resume ]]; then
     shasum -a 256 -c "$stage/submitted.sha256"
 else
-    if [[ $mode == --with-helper ]]; then
-        ./build.sh --distribution --with-helper
-    else
-        ./build.sh --distribution
-    fi
+    ./build.sh --distribution
     shasum -a 256 "$image" > "$stage/submitted.sha256"
     xcrun notarytool submit "$image" "$@" --no-wait --output-format json > "$stage/submission.json"
 fi

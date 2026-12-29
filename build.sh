@@ -1,11 +1,10 @@
 #!/bin/bash
-# Package only. No installation, helper registration or permission changes.
+# Package only. No installation, keymap activation or permission changes.
 set -euo pipefail
 cd "$(dirname "$0")"
 identity=${JUMPFINCH_IDENTITY:--}
 root=.release
 timestamp=--timestamp=none
-helper=false
 if [[ ${1:-} == --distribution ]]; then
     shift
     if [[ "$identity" == - ]]; then
@@ -14,11 +13,8 @@ if [[ ${1:-} == --distribution ]]; then
     fi
     root=.release/distribution
     timestamp=--timestamp
-    if [[ ${1:-} == --with-helper ]]; then helper=true; shift; fi
-elif [[ "$identity" != - ]]; then
-    helper=true
 fi
-if (( $# )); then echo 'Usage: ./build.sh [--distribution [--with-helper]]' >&2; exit 2; fi
+if (( $# )); then echo 'Usage: ./build.sh [--distribution]' >&2; exit 2; fi
 
 swift test
 swift build -c release -Xswiftc -gnone -Xswiftc -file-prefix-map -Xswiftc "$PWD=."
@@ -33,14 +29,6 @@ cp resources/Info.plist "$contents/"
 cp resources/AppIcon.icns resources/Finch.png LICENSE THIRD_PARTY_NOTICES.md "$contents/Resources/"
 cp "$bin/Jumpfinch" "$contents/MacOS/"
 sign=(--force --options runtime "$timestamp" --sign "$identity")
-if $helper; then
-    mkdir -p "$contents/Library/LaunchDaemons"
-    cp resources/dev.heydaytime.jumpfinch-keyboardd.plist "$contents/Library/LaunchDaemons/"
-    cp "$bin/jumpfinch-keyboardd" "$contents/MacOS/"
-    codesign "${sign[@]}" --identifier dev.heydaytime.jumpfinch-keyboardd "$contents/MacOS/jumpfinch-keyboardd"
-else
-    echo 'Building without the optional privileged keyboard helper.'
-fi
 codesign "${sign[@]}" --entitlements resources/Jumpfinch.entitlements "$app"
 codesign --verify --deep --strict "$app"
 if [[ $timestamp == --timestamp ]]; then

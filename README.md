@@ -1,5 +1,5 @@
 <h1 align="center">Jumpfinch</h1>
-<p align="center">A menu bar app that gives each Mac window a shortcut of its own.</p>
+<p align="center">Give Mac windows their own shortcuts and remap keys across apps.</p>
 
 <p align="center">
   <a href="https://github.com/heydaytime/jumpfinch/releases/latest/download/Jumpfinch.dmg"><strong>Download for Mac</strong></a>
@@ -19,7 +19,7 @@
 
 Got one Safari window for a project, another for a trip and six more in the background? Give the first two different shortcuts. Jumpfinch brings the one you picked to the front and leaves the rest of your desktop alone.
 
-**Start with an empty list.** You choose the keys, which apps can launch, whether windows resize and whether Jumpfinch opens at login. All the shortcuts pictured here are examples.
+**Nothing is assigned by default.** Choose your own shortcuts and [keymaps](#keymaps). You decide which apps can launch, whether windows resize and whether Jumpfinch opens at login. All the shortcuts pictured here are examples.
 
 ## Make your first jump
 
@@ -53,9 +53,15 @@ Each window can belong to one destination at a time. A pin lasts while the windo
 
 ## Keymaps
 
-Use the keyboard diagram to design replacements, swaps or custom outputs and save them in your profile. The diagram uses US physical key positions.
+Remap keys across apps with the same [Mac download](https://github.com/heydaytime/jumpfinch/releases/latest/download/Jumpfinch.dmg). You can use keymaps even if you haven't set up a window shortcut.
 
-**The Mac download edits and exports keymaps. It leaves your typing unchanged.** Applying remaps to a MacBook's built-in keyboard requires the experimental helper in a separate build from source. Read the [helper permissions and recovery guide](SECURITY.md#experimental-keyboard-helper) before evaluating it.
+1. Open **Settings → Keymaps** from the bird menu. Click the key you want to change on the diagram.
+2. Choose a replacement, swap two keys or assign a custom combination. Click **Save**.
+3. Turn on **Use keymaps**. If macOS asks for Accessibility, allow **Jumpfinch**. It's the same permission used for window shortcuts.
+
+Keymaps start off. Jumpfinch remembers your choice when it reopens and applies edits as you save them. To go back to normal typing, choose **Turn off keymaps** from the bird menu or quit Jumpfinch.
+
+The diagram uses US key positions. Mappings apply to built-in and external keyboards. [See how Secure Input and media keys work](SECURITY.md#keymaps).
 
 <details>
 <summary>See the visual keymap editor</summary>
@@ -66,7 +72,7 @@ Use the keyboard diagram to design replacements, swaps or custom outputs and sav
 
 ## Privacy and updates
 
-Window switching needs Accessibility. It works without Input Monitoring or Screen Recording. Settings stay on your Mac. There are no accounts, analytics or subscriptions.
+Window shortcuts and keymaps share one Accessibility grant for Jumpfinch. Neither needs a separate helper, Input Monitoring or Screen Recording. Settings stay on your Mac. There are no accounts, analytics or subscriptions.
 
 Choose **General → Check now** for updates or opt in to weekly checks. When a new version is available, **View release** opens its GitHub page. You decide when to download and install it.
 
@@ -74,7 +80,7 @@ Choose **General → Check now** for updates or opt in to weekly checks. When a 
 
 - **A shortcut does nothing.** Check that shortcuts are active, Accessibility is enabled for the installed app and the destination app is open. If macOS reports a conflict, try a different key combination.
 - **A window won't move.** Try a regular document window. Some apps limit Accessibility support. Native full-screen windows keep their size. Jumpfinch works with browser windows and leaves individual tabs alone.
-- **You want to uninstall.** Turn off **Open at login**, quit Jumpfinch and move it to the Trash. Remove its Accessibility grant in System Settings. To erase saved destinations and keymaps too, delete `~/Library/Application Support/Jumpfinch`. If you built the helper from source, [remove it first](SECURITY.md#experimental-keyboard-helper).
+- **You want to uninstall.** Turn off **Open at login**, quit Jumpfinch and move it to the Trash. Remove its Accessibility grant in System Settings. To erase saved destinations and keymaps too, delete `~/Library/Application Support/Jumpfinch`.
 
 ## Build and contribute
 
@@ -92,6 +98,6 @@ The script runs the tests and creates a local app and disk image in `.release/`.
 
 ## License and origins
 
-Jumpfinch began as a fork of [Nikita Bobko’s AeroSpace](https://github.com/nikitabobko/AeroSpace). It is now an independent window switcher and runs on its own.
+Jumpfinch began as a fork of [Nikita Bobko’s AeroSpace](https://github.com/nikitabobko/AeroSpace). It runs on its own.
 
 [MIT license](LICENSE) · [Upstream notice](THIRD_PARTY_NOTICES.md)

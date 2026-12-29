@@ -11,13 +11,12 @@ swift test
 ./build.sh
 ```
 
-The build script runs the tests, builds the app and creates `.release/Jumpfinch.dmg`. It leaves installed apps, services and login items alone. The default local build uses an ad hoc signature and omits the privileged keyboard helper.
+The build script runs the tests, builds the app and creates `.release/Jumpfinch.dmg`. It leaves installed apps, services and login items alone. The default local build uses an ad hoc signature.
 
 | Directory | What belongs here |
 | --- | --- |
-| [JumpfinchCore](Sources/JumpfinchCore) | Window ownership, geometry, shortcuts, Accessibility, keyboard behavior and helper communication |
-| [Jumpfinch](Sources/Jumpfinch) | Menu bar app, settings, permissions guide, updates and profile management |
-| [jumpfinch-keyboardd](Sources/jumpfinch-keyboardd) | Entry point for the experimental keyboard service |
+| [JumpfinchCore](Sources/JumpfinchCore) | Window ownership, geometry, shortcuts, Accessibility and keyboard layouts |
+| [Jumpfinch](Sources/Jumpfinch) | Menu bar app, key remapping, settings, permissions guide, updates and profile management |
 | [Tests](Tests) | Swift Testing suites and screenshot fixtures |
 | [Website](Website) | Static HTML, CSS, JavaScript and artwork |
 
@@ -46,8 +45,8 @@ The site needs no server. The download and source links point to GitHub. Check t
 - Include screenshots for visible changes in light and dark appearances. Remove account names, paths and personal data from screenshots and logs.
 - Explain what you tested and what still needs a real Mac. Use temporary windows and dedicated shortcuts for integration checks.
 
-## Signing and the experimental helper
+## Signing and releases
 
-Read [Permissions and security](SECURITY.md#experimental-keyboard-helper) before evaluating the helper. For a local signed build that bundles it, set `JUMPFINCH_IDENTITY` to your Apple signing identity when running `./build.sh`. The helper and app must use the same certificate. Keep signing material outside the repository.
+For a local signed build, set `JUMPFINCH_IDENTITY` to your Apple signing identity when running `./build.sh`. Keep signing material outside the repository.
 
-Maintainers use [Scripts/release.sh](Scripts/release.sh) for Developer ID signing, notarization, stapling, verification and checksums. The standard distribution build excludes the helper. Verify installation, Accessibility setup, upgrades and removal on a clean Mac before publishing a release.
+Maintainers use [Scripts/release.sh](Scripts/release.sh) for Developer ID signing, notarization, stapling, verification and checksums. Verify installation, Accessibility setup, [keymaps](SECURITY.md#keymaps), upgrades and removal on a clean Mac before publishing a release.

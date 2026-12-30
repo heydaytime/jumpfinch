@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jumpfinch.heydaytime.dev/sitemap.xml

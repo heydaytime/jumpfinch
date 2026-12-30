@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf9f5">
-  <meta name="description" content="Give each Mac window a shortcut and remap keys across apps. Jumpfinch is free and open source.">
-  <title>Jumpfinch · Window shortcuts and keymaps for Mac</title>
+  <meta name="description" content="Switch between specific Mac windows with your own keyboard shortcuts. Remap keys on your MacBook while leaving external keyboards alone. Free and open source.">
+  <title>Jumpfinch · Mac window shortcuts and keyboard remapping</title>
   <link rel="canonical" href="https://jumpfinch.heydaytime.dev/">
+  <meta property="og:site_name" content="Jumpfinch">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://jumpfinch.heydaytime.dev/">
-  <meta property="og:title" content="Jumpfinch · Window shortcuts and keymaps for Mac">
+  <meta property="og:title" content="Jumpfinch · Mac window shortcuts and keyboard remapping">
   <meta property="og:description" content="Give two windows of the same app different shortcuts. Remap keys across apps. Free and open source for macOS.">
   <meta property="og:image" content="https://jumpfinch.heydaytime.dev/social.png">
   <meta property="og:image:width" content="1200">
@@ -18,6 +19,24 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="finch.svg">
   <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Jumpfinch",
+    "url": "https://jumpfinch.heydaytime.dev/",
+    "description": "Assign keyboard shortcuts to individual Mac windows and remap keys across apps.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "macOS 15 or later",
+    "processorRequirements": "Apple silicon",
+    "image": "https://jumpfinch.heydaytime.dev/social.png",
+    "screenshot": "https://jumpfinch.heydaytime.dev/screens/shortcuts.png",
+    "downloadUrl": "https://github.com/heydaytime/jumpfinch/releases/latest/download/Jumpfinch.dmg",
+    "license": "https://github.com/heydaytime/jumpfinch/blob/main/LICENSE",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": 0, "priceCurrency": "USD" }
+  }
+  </script>
   <script defer src="demo.js"></script>
 </head>
 <body id="top">
@@ -218,6 +237,10 @@
           <p>Bring that window forward at its current size, or let it fill the screen. You can choose a different behavior for each shortcut.</p>
         </article>
       </div>
+      <div class="guide-links">
+        <a href="mac-window-shortcuts/">Give two Safari windows different shortcuts →</a>
+        <a href="remap-mac-keys/">Remap Caps Lock to Escape on a MacBook →</a>
+      </div>
     </section>
     <section class="tour" id="tour" data-scene aria-labelledby="tour-heading"><div class="wrap">
       <div class="about">
@@ -267,7 +290,8 @@
         <div>
           <h2 id="privacy-heading">On your Mac. <em>In your hands.</em></h2>
           <p>Allow Jumpfinch in Accessibility once for window shortcuts and keymaps. No separate helper, Input Monitoring or Screen Recording required.</p>
-          <p>Your settings stay on your Mac. No account, analytics or subscription. Read the code yourself under the MIT license.</p>
+          <p>Your settings stay on your Mac. The app has no analytics, accounts or subscriptions. It’s open source under the MIT license.</p>
+          <p>This website uses Cloudflare Web Analytics to count page views and measure loading speed without cookies.</p>
           <a href="https://github.com/heydaytime/jumpfinch"><svg aria-hidden="true"><use href="#code"/></svg>Explore the code on GitHub</a>
         </div>
       </section>

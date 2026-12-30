@@ -1,0 +1,21 @@
+# Jumpfinch
+
+> Jumpfinch is a free, MIT-licensed Mac menu bar app for switching to specific windows with keyboard shortcuts and remapping keys across apps. It requires Apple silicon and macOS 15 or later.
+
+Shortcuts are user-defined. Two windows of the same app can have different shortcuts. Pins last while the window and Jumpfinch stay open. Saved destinations and shortcuts persist across launches.
+
+Keymaps start off and default to the built-in keyboard. Choose All keyboards to include external keyboards. Window shortcuts work on any keyboard. Both features use one macOS Accessibility permission. The app keeps settings locally and has no analytics.
+
+## Guides
+
+- [Jumpfinch](https://jumpfinch.heydaytime.dev/): Interactive demo, screenshots, download and common questions.
+- [Window shortcuts on Mac](https://jumpfinch.heydaytime.dev/mac-window-shortcuts/): Pin two Safari windows to separate shortcuts.
+- [Remap Mac keys](https://jumpfinch.heydaytime.dev/remap-mac-keys/): Make Caps Lock send Escape on a MacBook while keeping an external keyboard unchanged.
+- [User guide](https://raw.githubusercontent.com/heydaytime/jumpfinch/main/README.md): Installation, setup, troubleshooting and building from source.
+- [Permissions and security](https://raw.githubusercontent.com/heydaytime/jumpfinch/main/SECURITY.md): Local data, Secure Input, device detection and update checks.
+
+## Project
+
+- [Latest release](https://github.com/heydaytime/jumpfinch/releases/latest): Download Jumpfinch.dmg and SHA256SUMS.
+- [Release notes](https://raw.githubusercontent.com/heydaytime/jumpfinch/main/CHANGELOG.md)
+- [Source code and license](https://github.com/heydaytime/jumpfinch)

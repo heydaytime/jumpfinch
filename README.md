@@ -77,7 +77,7 @@ This setting applies to keymaps. Window shortcuts still work from any keyboard. 
 
 ## Privacy and updates
 
-Window shortcuts and keymaps share one Accessibility grant for Jumpfinch. Neither needs a separate helper, Input Monitoring or Screen Recording. Settings stay on your Mac. There are no accounts, analytics or subscriptions.
+Window shortcuts and keymaps share one Accessibility grant for Jumpfinch. Neither needs a separate helper, Input Monitoring or Screen Recording. Settings stay on your Mac. The app has no accounts, analytics or subscriptions. The [website](https://jumpfinch.heydaytime.dev/#privacy) uses cookieless Cloudflare Web Analytics for traffic and page performance.
 
 Choose **General → Check now** for updates or opt in to weekly checks. When a new version is available, **View release** opens its GitHub page. You decide when to download and install it.
 

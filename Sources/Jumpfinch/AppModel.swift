@@ -27,6 +27,7 @@ final class AppModel {
     private let defaults: UserDefaults
     private let profile: URL
 
+    private(set) var keyboardScope: KeyboardScope
     private(set) var keyboardRequested = false
     private var recording = false
     var loginEnabled = false
@@ -48,6 +49,7 @@ final class AppModel {
          profile: URL = URL.applicationSupportDirectory.appending(path: "Jumpfinch/Profile.json")) {
         self.defaults = defaults
         self.profile = profile
+        keyboardScope = KeyboardScope(rawValue: defaults.string(forKey: "keyboardScope") ?? "") ?? .builtIn
         paused = defaults.bool(forKey: "shortcutsPaused")
     }
 
@@ -183,6 +185,7 @@ final class AppModel {
     func replaceProfile(_ imported: Settings) {
         paused = true
         setKeyboard(false)
+        setKeyboardScope(.builtIn)
         if save(imported) { selection = .shortcuts }
     }
 
@@ -193,6 +196,14 @@ final class AppModel {
         guard panel.runModal() == .OK, let url = panel.url else { return }
         do { try settings.encoded().write(to: url, options: .atomic) }
         catch { self.error = error.localizedDescription }
+    }
+
+    func setKeyboardScope(_ scope: KeyboardScope) {
+        guard scope != keyboardScope else { return }
+        stopKeyboard()
+        keyboardScope = scope
+        defaults.set(scope.rawValue, forKey: "keyboardScope")
+        connectKeyboard()
     }
 
     func setKeyboard(_ enabled: Bool) {
@@ -212,7 +223,12 @@ final class AppModel {
 
     private func connectKeyboard() {
         guard keyboardRequested && trusted && !suspended && !recording && tap == nil else { return }
-        tap = KeymapTap(layout: settings.layout) { [weak self] source in
+        guard let gate = KeyboardGate(scope: keyboardScope) else {
+            setKeyboard(false)
+            error = "This version of macOS can’t identify the built-in keyboard. Keymaps are off."
+            return
+        }
+        tap = KeymapTap(layout: settings.layout, gate: gate) { [weak self] source in
             guard let self, self.tap === source else { return }
             self.setKeyboard(false)
             self.error = "macOS stopped keymaps. Turn them on again when you’re ready."

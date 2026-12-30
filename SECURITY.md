@@ -28,6 +28,8 @@ Settings live on your Mac. The profile at `~/Library/Application Support/Jumpfin
 
 Jumpfinch uses a macOS session event tap to process keyboard events across apps. It checks key codes and modifiers on your Mac and changes events that match your mappings. It does not save your typing or send it over the network.
 
-- **Keyboards.** Mappings apply to built-in and external keyboards. The diagram labels physical positions using a US keyboard layout. A media key can be mapped as an F-key only when macOS sends it as one.
+- **Built-in only** is the default. Before changing an event, Jumpfinch checks that macOS identifies its originating device as a built-in keyboard. The sender lookup uses two undocumented system functions, `CGEventCopyIOHIDEvent` and `IOHIDEventGetSenderID`. If they are unavailable, this mode cannot start. Missing sender information or an unverified device leaves that event unchanged. This can include repeat events and input from other remappers.
+- **All keyboards** applies keymaps to the whole session, including external keyboards, virtual devices and events without a device ID. Choose it explicitly on each Mac. The preference is excluded from exports and resets to **Built-in only** on import. The choice does not limit global window shortcuts.
+- **Key positions.** The diagram labels physical positions using a US keyboard layout. A media key can be mapped as an F-key only when macOS sends it as one.
 - **Secure Input.** When an app enables Secure Input, macOS can bypass remapping. A key may produce its usual result in a password field.
 - **Stop remapping.** Choose **Turn off keymaps** in the bird menu. **Pause shortcuts** affects window shortcuts only. Quitting Jumpfinch also stops remapping. When you reopen the app, it remembers the **Use keymaps** setting.

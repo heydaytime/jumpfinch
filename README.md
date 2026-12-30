@@ -61,12 +61,17 @@ Remap keys across apps with the same [Mac download](https://github.com/heydaytim
 
 Keymaps start off. Jumpfinch remembers your choice when it reopens and applies edits as you save them. To go back to normal typing, choose **Turn off keymaps** from the bird menu or quit Jumpfinch.
 
-The diagram uses US key positions. Mappings apply to built-in and external keyboards. [See how Secure Input and media keys work](SECURITY.md#keymaps).
+**Apply to** defaults to **Built-in only**, including when upgrading from 0.1.1. Jumpfinch leaves external and unidentified input unchanged. To include USB, Bluetooth and other keyboards, choose **All keyboards**. On a desktop Mac, choose that option to use keymaps. This choice stays on this Mac. Importing a profile resets it to **Built-in only**.
+
+This setting applies to keymaps. Window shortcuts still work from any keyboard. The diagram uses US key positions. [See how Secure Input and media keys work](SECURITY.md#keymaps).
 
 <details>
 <summary>See the visual keymap editor</summary>
 
-![Keymaps editor with two sample replacements](Website/screens/keyboard.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Website/screens/keyboard-dark.png">
+  <img src="Website/screens/keyboard.png" alt="Keymaps set to Built-in only with two sample replacements">
+</picture>
 
 </details>
 

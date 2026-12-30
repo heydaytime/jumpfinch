@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Keymaps now default to **Built-in only**, including after an upgrade. Choose **All keyboards** under **Keymaps → Apply to** to include external and unidentified input. Importing a profile resets the choice and leaves keymaps off. Window shortcuts continue to work from any keyboard.
+
 ## [0.1.1](https://github.com/heydaytime/jumpfinch/releases/tag/v0.1.1)
 
 - Remap keys across apps on built-in and external keyboards directly in the Mac download. Window shortcuts and keymaps share Jumpfinch’s Accessibility permission.

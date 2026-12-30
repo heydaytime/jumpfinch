@@ -4,6 +4,7 @@ import JumpfinchCore
 
 /// Only the event thread touches the filter. The main actor waits for startup and shutdown.
 final class KeymapTap: @unchecked Sendable {
+    private var gate: KeyboardGate
     private var filter: KeymapFilter
     private var port: CFMachPort?
     private var loop: CFRunLoop!
@@ -11,7 +12,8 @@ final class KeymapTap: @unchecked Sendable {
     private let ready = DispatchSemaphore(value: 0)
     private let finished = DispatchSemaphore(value: 0)
 
-    @MainActor init?(layout: Layout, disabled: @escaping @MainActor @Sendable (KeymapTap) -> Void) {
+    @MainActor init?(layout: Layout, gate: KeyboardGate, disabled: @escaping @MainActor @Sendable (KeymapTap) -> Void) {
+        self.gate = gate
         self.disabled = disabled
         filter = KeymapFilter(layout: layout)
         Thread.detachNewThread { [self] in run() }
@@ -66,6 +68,8 @@ final class KeymapTap: @unchecked Sendable {
             }
             return Unmanaged.passUnretained(event)
         }
+        // Check before touching held keys, repeats, modifiers or Caps Lock state.
+        guard gate.accepts(event) else { return Unmanaged.passUnretained(event) }
         let code = UInt16(truncatingIfNeeded: event.getIntegerValueField(.keyboardEventKeycode))
         let changes = filter.process(type, code: code, flags: event.flags,
                                      repeating: event.getIntegerValueField(.keyboardEventAutorepeat) != 0)

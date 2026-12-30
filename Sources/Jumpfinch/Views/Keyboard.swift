@@ -26,11 +26,21 @@ struct KeyboardPage: View {
                     .labelsHidden().toggleStyle(.switch)
                     .disabled(model.settings.mappings.isEmpty)
             }
+            Divider()
+            DetailRow("Apply to", model.keyboardScope == .builtIn
+                      ? "External and unidentified keyboards keep their usual keys."
+                      : "Includes external keyboards and input from other apps.") {
+                Picker("Apply keymaps to", selection: .init(get: { model.keyboardScope }, set: model.setKeyboardScope)) {
+                    Text("Built-in only").tag(KeyboardScope.builtIn)
+                    Text("All keyboards").tag(KeyboardScope.all)
+                }
+                .pickerStyle(.segmented).labelsHidden().fixedSize()
+            }
         }
         VStack(spacing: 11) {
             KeyboardDiagram(mappings: model.settings.mappings, edit: edit)
             HStack {
-                Text("US key positions  ·  All keyboards")
+                Text("US key positions  ·  Secure fields may ignore keymaps  ·  Top row uses F1–F12")
                 Spacer()
                 Circle().fill(Theme.accent).frame(width: 7, height: 7)
                 Text("Mapped keys")
@@ -60,14 +70,12 @@ struct KeyboardPage: View {
                 }
             }
         }
-        Text("Secure fields may ignore keymaps. Use the function keys as F1–F12 to map the top row.")
-            .font(.caption).foregroundStyle(Theme.muted)
     }
 
     private var status: String {
         if model.settings.mappings.isEmpty { return "Choose a key below to create your first mapping." }
         if !model.trusted { return "Allow Jumpfinch in Accessibility to use your mappings." }
-        return model.keyboardRequested ? "On for all keyboards. Saved changes apply immediately." : "Apply these mappings across apps while Jumpfinch is open."
+        return model.keyboardRequested ? "On. Saved changes apply immediately." : "Apply these mappings across apps while Jumpfinch is open."
     }
 
     private func edit(_ code: UInt16) {
